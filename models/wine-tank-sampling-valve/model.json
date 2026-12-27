@@ -1,0 +1,17 @@
+{
+  "title": "Wine tank sampling valve",
+  "summary": "G3/8 stainless valve. Needs only a 10 × 2.5 mm O-ring and a PTFE tip to keep working.",
+  "status": "Draft: ring size calculated, water test pending",
+  "image": "cutaway.png",
+  "viewer": {
+    "cut": true,
+    "from": [0.35, 0.3, 1],
+    "parts": [
+      {"name": "body", "label": "Body", "cut": "#aeb8bf"},
+      {"name": "tube", "label": "Outlet tube", "cut": "#8f9ba3"},
+      {"name": "plunger", "label": "Plunger", "cut": "#d3c7a8", "dot": "#d3c7a8", "apart": [48, 0, 0]},
+      {"name": "tip", "label": "2 PTFE tip", "cut": "#ffffff", "dot": "#ffffff", "apart": [36, 0, 0]},
+      {"name": "oring", "label": "1 O-ring", "cut": "#15181a", "dot": "#15181a", "apart": [22, 0, 0]}
+    ]
+  }
+}

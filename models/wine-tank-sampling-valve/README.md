@@ -31,6 +31,17 @@ Stainless screw-down sampling valve with a G3/8 tank thread, a knurled knob and 
 
 In Czech: *O-kroužek 10 × 2,5 mm, EPDM 70 ShA, peroxidicky síťovaný, pro styk s potravinami* and *tyč PTFE natur bez plniv, průměr 12 mm, pro styk s potravinami*.
 
+### Where to buy the O-ring
+
+Links from December 2026.
+
+| Supplier | Product | Food approval |
+|---|---|---|
+| [Elotoman](https://www.elotoman.cz/zbozi-o-krouzek-10x2-5-epdm70-detail-52071) (CZ) | Dichtomatik 10 × 2.5 EPDM 70, code 53083 | Not stated, so ask first |
+| [ProPrůmysl](https://www.proprumysl.cz/o-krouzek-epdm-70-sha-10x2-5-dichtomatik/) (CZ) | Dichtomatik 10 × 2.5 EPDM 70, item 274846 | Not stated, so ask first |
+| [Prumex](https://www.prumex.cz/tesneni-o-krouzky-epdm-tvrdost-70-sha/) (CZ) | EPDM 70 range, look for 10 × 2.5 | Page not checked |
+| [Freudenberg](https://products.fst.com/na/en/categories/o-ring-or/products/49382196) | 10 × 2.5, 70 EPDM 331, part 49382196 | Listed as a drinking-water grade |
+
 **Don't accept a 10 × 2 mm ring.** It looks right but is too thin to touch the bore, so the valve leaks.
 
 ## Files
@@ -60,5 +71,5 @@ Documented on 28 December 2026 by measuring one used valve.
 | Date | Work done | Result |
 |---|---|---|
 | 25 Dec 2026 | PTFE tip smoothed, about 0.3 mm removed | Surface smooth, tip now 3 mm |
-| | O-ring 10 × 2.5 mm fitted | |
-| | 10-minute water test | |
+| | Fit O-ring 10 × 2.5 mm | Planned |
+| | 10-minute water test | Planned |

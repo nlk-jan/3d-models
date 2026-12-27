@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensions and calculations: Wine tank sampling valve</title>
+<meta name="description" content="G3/8 stainless valve. Needs only a 10 × 2.5 mm O-ring and a PTFE tip to keep working.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+<header class="top"><a href="../../index.html">3D models</a><a href="https://github.com/nlk-jan/3d-models">GitHub</a></header>
+<main>
+<p class="back"><a href="index.html">Wine tank sampling valve</a></p>
+<h1 id="dimensions-and-calculations">Dimensions and calculations</h1>
+<p>All sizes are in millimetres. <strong>Measured</strong> means taken with a caliper on the real valve. <strong>Estimated</strong> means scaled from photos, so measure it before making a part.</p>
+<p><img alt="Dimension drawing" src="../../models/wine-tank-sampling-valve/images/dimensions.svg" /></p>
+<h2 id="plunger-from-the-knob-to-the-tip">Plunger, from the knob to the tip</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Size</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall length</td>
+<td>39.5</td>
+<td>Measured (the sections below add up to 39.3)</td>
+</tr>
+<tr>
+<td>Knob</td>
+<td>Ø30 × 7.3</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Smooth shank</td>
+<td>Ø13.9 × 9</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>O-ring groove, floor diameter</td>
+<td>Ø10.0</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>O-ring groove, length</td>
+<td>3.0 flat floor, 3.5 to the thread</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>G1/4 (19 threads per inch), about Ø13 × 12.5</td>
+<td>Type and diameter estimated, length calculated</td>
+</tr>
+<tr>
+<td>Plain nose</td>
+<td>4.0 long, about Ø10</td>
+<td>Length measured, diameter estimated</td>
+</tr>
+<tr>
+<td>PTFE tip, visible part</td>
+<td>3.0 long, about Ø10</td>
+<td>Length measured after smoothing, diameter estimated</td>
+</tr>
+<tr>
+<td>PTFE tip, pressed-in part</td>
+<td><strong>unknown</strong> (the model shows Ø5 × 4 as a guess)</td>
+<td>Measure when the tip is removed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="body">Body</h2>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Size</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overall length</td>
+<td>47.5</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Hex</td>
+<td>24 across flats × 25 long</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Round collar</td>
+<td>Ø23.8, 8.7 long</td>
+<td>Diameter measured, length estimated</td>
+</tr>
+<tr>
+<td>Tank thread</td>
+<td>G3/8 (measured Ø16.5), 11.8 long</td>
+<td>Diameter measured, length estimated</td>
+</tr>
+<tr>
+<td>Sealing flange</td>
+<td>Ø23 × 2.0</td>
+<td>Estimated</td>
+</tr>
+<tr>
+<td>Smooth bore</td>
+<td>Ø14.2 × 12 deep</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Conical seat, depth from the knob-side rim</td>
+<td>28.5 to 30.5</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Inlet hole</td>
+<td>Ø7.2</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Tank end to the closed PTFE tip</td>
+<td>18</td>
+<td>Measured</td>
+</tr>
+<tr>
+<td>Tank end to the centre of the outlet tube</td>
+<td>24.2</td>
+<td>Estimated</td>
+</tr>
+<tr>
+<td>Outlet tube</td>
+<td>Ø10 outside, 1 wall, 28 long outside the body</td>
+<td>Estimated</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model also has a taper at the mouth of the bore, opening to Ø15.5. <strong>It isn't on the original valve.</strong> It's a suggested change to stop the edge cutting the O-ring.</p>
+<p>Material is assumed to be 304 stainless. It hasn't been confirmed.</p>
+<h2 id="why-the-o-ring-is-10-25">Why the O-ring is 10 × 2.5</h2>
+<ul>
+<li>Gap to fill: (14.2 − 10.0) / 2 = <strong>2.1 mm</strong></li>
+<li>Squeeze with a 2.5 mm ring: (2.5 − 2.1) / 2.5 = <strong>16%</strong>, or 10% on the loose side if the plunger sits hard against one wall</li>
+<li>Groove filled: 4.91 mm² of rubber in 2.1 × 3.0 = 6.3 mm², so <strong>78%</strong></li>
+</ul>
+<div class="wide"><table>
+<thead>
+<tr>
+<th>Ring thickness</th>
+<th>Squeeze</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.0</td>
+<td>none</td>
+<td>Leaks</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>12.5%</td>
+<td>Works, a bit light</td>
+</tr>
+<tr>
+<td><strong>2.5</strong></td>
+<td><strong>16%</strong></td>
+<td><strong>Use this</strong></td>
+</tr>
+<tr>
+<td>2.65</td>
+<td>21%</td>
+<td>Too full for the 3 mm groove floor (88%)</td>
+</tr>
+</tbody>
+</table></div>
+<p>When the valve is closed, the ring sits about 6.5 to 9.5 mm below the rim. That's inside the 12 mm smooth bore and clear of the thread.</p>
+<h2 id="strength-estimate">Strength estimate</h2>
+<p>A computer stress test of the body, not a physical test:</p>
+<ul>
+<li>Load: 1 bar (about 10 m of wine) plus 400 N of closing force, which is a guess for hard hand-tightening</li>
+<li>Result: estimated safety factor of about 9.6, with a peak stress of about 16 MPa at the corner where the cone meets the plunger's hole</li>
+<li>Not covered: the outlet tube's weld, the plunger, the PTFE tip, thread strength, knocks and leaks</li>
+</ul>
+</main>
+<footer>Models are made from measurements of single used parts and come without any guarantee. Check the sizes against your own part, and have someone qualified check a design before it's made or used.</footer>
+</body>
+</html>
