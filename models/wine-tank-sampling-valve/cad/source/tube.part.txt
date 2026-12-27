@@ -1,0 +1,17 @@
+partdown 3
+part "Outlet tube" {
+  material "304 stainless"
+  color "#c3c7ca"
+  made by saw then weld
+  or made by turn
+  use body = part("body.part")
+  // rough: scaled from photos.
+  param length = 30 mm in 15..60 mm "Tube length with 2 mm in the socket (estimated, please measure)"
+  param wall = 1 mm in 0.5..2 mm "Tube wall (estimated, please measure)"
+
+  sketch plan on xy { ring = circle(d: body.tube_d) - circle(d: body.tube_d - 2 * wall) }
+  tube = extrude(plan, length)
+  // Deburred ends.
+  ends = chamfer(edges(tube.end, tube.sides), 0.2 mm)
+  frame root = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

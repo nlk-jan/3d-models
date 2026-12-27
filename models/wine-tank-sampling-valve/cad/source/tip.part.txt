@@ -1,0 +1,15 @@
+partdown 3
+part "Sealing tip" {
+  material "PTFE" (density: 2200 kg/m3)
+  color "#eef2f4"
+  made by turn
+  or made by machine, material "PEEK" (density: 1300 kg/m3)
+  use plunger = part("plunger.part")
+
+  // The flat face shuts the inlet, and the spigot presses into the nose.
+  sketch profile on xz {
+    half = polygon([[-plunger.tip_len, 0], [-plunger.tip_len, plunger.nose_d / 2 - 0.5 mm], [-plunger.tip_len + 0.5 mm, plunger.nose_d / 2], [0, plunger.nose_d / 2], [0, plunger.spigot_d / 2], [plunger.spigot_len, plunger.spigot_d / 2], [plunger.spigot_len, 0]])
+  }
+  tip = revolve(profile, axis: x)
+  frame back = place(origin: [0, 0, 0], z: [1, 0, 0])
+}

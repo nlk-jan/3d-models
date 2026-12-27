@@ -1,0 +1,19 @@
+partdown 3
+part "O-ring" {
+  material "EPDM, food grade, 70 Shore A" (density: 1150 kg/m3)
+  color "#1d1e20"
+  bought
+  designation "O-ring 10 x 2.5 mm, food-grade peroxide-cured EPDM, 70 Shore A"
+  use body = part("body.part")
+  use plunger = part("plunger.part")
+  param cord = 2.5 mm in 2.4..2.65 mm "Ring thickness as bought (inner diameter 10 mm)"
+
+  // Drawn as it sits in the valve, squeezed between groove and bore, with the same rubber volume.
+  let gap = (body.bore_d - plunger.groove_d) / 2
+  let width = gap + (pi / 4 * cord * cord - pi / 4 * gap * gap) / gap
+  sketch profile on xz {
+    half = slot(from: [-width + gap / 2, (plunger.groove_d + gap) / 2], to: [-gap / 2, (plunger.groove_d + gap) / 2], width: gap)
+  }
+  ring = revolve(profile, axis: x)
+  frame shoulder = place(origin: [0, 0, 0], z: [1, 0, 0])
+}

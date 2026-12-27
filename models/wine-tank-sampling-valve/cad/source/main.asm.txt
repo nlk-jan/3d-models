@@ -1,0 +1,18 @@
+partdown 3
+assembly "Sampling valve" {
+  use body = part("body.part")
+  use tube = part("tube.part")
+  use plunger = part("plunger.part")
+  use tip = part("tip.part")
+  use oring = part("oring.part")
+
+  joint weld = fixed(body.socket, tube.root, same_way: true)
+  // Unscrewing by about 2.6 turns lifts the tip 3.5 mm. Further, and the ring reaches the tapered mouth.
+  joint open = cylindrical(body.seat, plunger.face, pitch: 1.337 mm, same_way: true, limit_z: 0..3.5 mm)
+  joint tip_fit = fixed(plunger.tip_seat, tip.back, same_way: true)
+  joint ring_fit = fixed(plunger.groove, oring.shoulder, same_way: true)
+
+  // rough: the body has a plain tapping-drill hole, not a modeled thread, so the screw overlaps it by 0.6 mm.
+  fit threads = threaded(plunger, body, pitch: 1.337 mm)
+  pose closed = [open: 0 deg]
+}

@@ -1,0 +1,60 @@
+partdown 3
+part "Plunger" {
+  material "304 stainless"
+  color "#aeb3b8"
+  made by turn then thread
+  or made by machine, material "316 stainless" (density: 8000 kg/m3)
+
+  // The user measured these.
+  param groove_d = 10 mm in 9..12 mm "O-ring groove floor (measured)"
+  param groove_w = 3.5 mm in 2.5..5 mm "O-ring groove width (measured)"
+  param shank_d = 13.9 mm in 13..15 mm "Shank diameter (measured)"
+
+  // rough: every size below was scaled from photos.
+  param thread_d = 13 mm in 12.9..13.2 mm "Stem thread G1/4 outside (estimated, please measure)"
+  param steel_len = 20 mm in 16..26 mm "Steel nose to groove, groove included (measured)"
+  param nose_d = 10 mm in 8..11 mm "Nose and tip diameter (estimated, please measure)"
+  param tip_to_thread = 4 mm in 2.5..8 mm "White tip to thread (measured)"
+  param tip_len = 3 mm in 1..6 mm "White tip length (measured)"
+  param shank_len = 9 mm in 6..15 mm "Shank, knob to groove (measured)"
+  param knob_d = 30 mm in 20..40 mm "Knob diameter (measured)"
+  param knob_len = 7.3 mm in 5..14 mm "Knob thickness (measured)"
+  param knurls: count = 90 in 60..110 "Knurl count (estimated)"
+  param spigot_d = 5 mm in 3..6 mm "Tip spigot diameter (guess, hidden)"
+  param spigot_len = 4 mm in 2..6 mm "Tip spigot length (guess, hidden)"
+
+  // X = 0 is the face of the white tip.
+  let thread_x = tip_len + tip_to_thread
+  let taper_x = thread_x - 1.4 mm
+  let shank_x = tip_len + steel_len
+  let groove_x = shank_x - groove_w
+  let knob_x = shank_x + shank_len
+  let end_x = knob_x + knob_len
+
+  // The hand grip, with straight knurls.
+  sketch knob_plan on yz(knob_x) {
+    disc = circle(d: knob_d)
+    notch = polygon([[knob_d / 2 - 0.4 mm, 0], [knob_d / 2 + 0.2 mm, 0.5 mm], [knob_d / 2 + 0.2 mm, -0.5 mm]])
+    outline = disc - spin(notch, count: knurls)
+  }
+  knob = extrude(knob_plan, knob_len)
+  // Softened edges, kind to fingers.
+  sketch knob_edge on xz {
+    envelope = polygon([[knob_x, 0], [knob_x, knob_d / 2 - 1.2 mm], [knob_x + 1.2 mm, knob_d / 2 + 0.01 mm], [end_x - 1 mm, knob_d / 2 + 0.01 mm], [end_x, knob_d / 2 - 1 mm], [end_x, 0]])
+  }
+  knob_bevels = cut(knob_edge, axis: x, outside: true)
+
+  // Nose, thread, O-ring groove and shank, turned in one go.
+  sketch stem_plan on xz {
+    half = polygon([[tip_len, 0], [tip_len, nose_d / 2], [taper_x, nose_d / 2], [thread_x, thread_d / 2], [groove_x, thread_d / 2], [groove_x, groove_d / 2], [shank_x, groove_d / 2], [shank_x, shank_d / 2], [knob_x + 1 mm, shank_d / 2], [knob_x + 1 mm, 0]])
+  }
+  stem = revolve(stem_plan, axis: x)
+  // Holds the white tip.
+  tip_pocket = hole(stem.left, at: [0, 0], d: spigot_d, depth: spigot_len + 0.2 mm)
+  // G1/4 has 19 threads per inch, read from the pitch in the photo.
+  stem_thread = thread(stem.side(half.edge[3]), pitch: 1.337 mm, depth: 0.856 mm, angle: 55 deg)
+
+  frame face = place(origin: [0, 0, 0], z: [1, 0, 0])
+  frame tip_seat = place(origin: [tip_len, 0, 0], z: [1, 0, 0])
+  frame groove = place(origin: [shank_x, 0, 0], z: [1, 0, 0])
+}

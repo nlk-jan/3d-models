@@ -1,0 +1,4 @@
+*.step linguist-generated -diff
+*.stl binary
+*.3mf binary
+*.png binary

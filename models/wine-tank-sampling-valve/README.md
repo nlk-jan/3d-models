@@ -1,0 +1,64 @@
+# Wine tank sampling valve: spare parts and service
+
+[All models](../../README.md)
+
+Stainless screw-down sampling valve with a G3/8 tank thread, a knurled knob and a downward outlet tube.
+
+**You don't need a new valve when it leaks.** Only two parts wear out, and both can be replaced:
+
+| No. | Spare part | Specification | How to get it |
+|---|---|---|---|
+| 1 | **O-ring** (stem seal) | 10 × 2.5 mm (inner diameter × thickness), EPDM, 70 Shore A, peroxide-cured, food-grade | Standard size from any seal supplier |
+| 2 | **Sealing tip** (seat seal) | Natural white PTFE, no fillers, pressed into the plunger. Visible part 3 mm long, about 10 mm diameter | Turned from 12 mm PTFE rod by any turning shop |
+
+![Cutaway of the closed valve](images/cutaway.png)
+
+*White: PTFE tip. Black: O-ring. Left: tank side. Bottom: outlet.*
+
+## Which part is leaking?
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Wine at the knob | O-ring | Replace the O-ring |
+| Drip from the outlet when closed | PTFE tip, or a scratched seat | Check the tip's edge, then replace the tip |
+| Leak where the valve meets the tank | Tank thread or its washer | Reseal the G3/8 joint |
+
+## What to ask the shop for
+
+> O-ring 10 × 2.5 mm, EPDM 70 Shore A, peroxide-cured, with a food-contact declaration (EC 1935/2004).
+
+> Rod, natural PTFE without fillers, 12 mm diameter, with a food-contact declaration.
+
+In Czech: *O-kroužek 10 × 2,5 mm, EPDM 70 ShA, peroxidicky síťovaný, pro styk s potravinami* and *tyč PTFE natur bez plniv, průměr 12 mm, pro styk s potravinami*.
+
+**Don't accept a 10 × 2 mm ring.** It looks right but is too thin to touch the bore, so the valve leaks.
+
+## Files
+
+- [Service guide](docs/service-guide.md): replacing the O-ring and the tip, testing and daily use
+- [Dimensions and calculations](docs/dimensions.md): every size, and whether it was measured or estimated
+- [Dimension drawing](images/dimensions.svg)
+- [`cad/`](cad): STEP files for CAD programs, and the editable model source in `cad/source`
+
+## Status
+
+Documented on 28 December 2026 by measuring one used valve.
+
+- The O-ring size is calculated from measurements. **It still has to be confirmed with a water test on the real valve.**
+- The part of the PTFE tip hidden inside the plunger is a guess until an old tip is removed and measured.
+- Some body sizes are estimated from photos. Don't manufacture a valve body from these files without checking them.
+- Have someone qualified check the design before parts are made from it.
+
+| Valve details | |
+|---|---|
+| Manufacturer | unknown, please add |
+| Model or article number | unknown, please add |
+| Purchased from | please add |
+
+## Service log
+
+| Date | Work done | Result |
+|---|---|---|
+| 25 Dec 2026 | PTFE tip smoothed, about 0.3 mm removed | Surface smooth, tip now 3 mm |
+| | O-ring 10 × 2.5 mm fitted | |
+| | 10-minute water test | |

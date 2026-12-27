@@ -1,0 +1,80 @@
+partdown 3
+part "Valve body" {
+  material "304 stainless"
+  color "#b9bdc1"
+  made by turn then mill then drill then thread
+  or made by machine, material "316 stainless" (density: 8000 kg/m3)
+
+  // The user measured these.
+  param bore_d = 14.2 mm in 13.5..16 mm "Smooth bore (measured)"
+  param hex_af = 24 mm in 19..30 mm "Hex across flats (measured)"
+  param cone_top = 28.5 mm in 26..32 mm "Open rim to wide end of conical seat (measured)"
+  param cone_end = 30.5 mm in 27..34 mm "Open rim to inlet end of conical seat (measured)"
+  param tank_d = 16.5 mm in 16.4..16.7 mm "Tank thread G3/8 outside (measured)"
+
+  // rough: every size below was scaled from photos, and needs a caliper before machining.
+  param tank_len = 11.8 mm in 8..18 mm "Tank thread length (estimated, please measure)"
+  param flange_d = 23 mm in 18..24 mm "Sealing flange diameter (estimated, please measure)"
+  param flange_len = 2 mm in 1..5 mm "Sealing flange width (estimated, please measure)"
+  param hex_len = 25 mm in 20..35 mm "Hex length (measured)"
+  param collar_d = 23.8 mm in 18..24 mm "Round collar diameter (measured)"
+  param collar_len = 8.7 mm in 5..14 mm "Round collar length (estimated, please measure)"
+  param inlet_d = 7.2 mm in 5..9 mm "Inlet hole (measured)"
+  // rough: worked out from the cone and the tip edge, not measured.
+  param seat_depth = 29.7 mm in 26..33 mm "Open rim to closed tip face (calculated)"
+  param bore_depth = 12 mm in 10..16 mm "Smooth bore depth (measured)"
+  param outlet_x = 24.2 mm in 22..32 mm "Tank end to outlet centre (estimated, please measure)"
+  param outlet_d = 8 mm in 5..9 mm "Outlet hole (estimated, please measure)"
+  param tube_d = 10 mm in 6..12 mm "Outlet tube outside (estimated, please measure)"
+  // why: a sharp edge cuts the ring as it enters. This taper is a recommended change to the original.
+  param lead_d = 15.5 mm in 15.2..17 mm "Bore mouth, tapered for the ring (recommended)"
+  param lead_len = 2.1 mm in 1..3 mm "Taper length (recommended)"
+
+  let hex_x = tank_len + flange_len
+  let collar_x = hex_x + hex_len
+  let end_x = collar_x + collar_len
+  let seat_x = end_x - seat_depth
+
+  // The spanner grip, with a flat facing down for the outlet.
+  sketch hex_plan on yz(hex_x) { outline = ngon(6, across: hex_af, turn: 0 deg) }
+  hex = extrude(hex_plan, hex_len)
+
+  // Turned bevels on both ends of the hex.
+  sketch bevel_plan on xz {
+    envelope = polygon([[hex_x, 0], [hex_x, hex_af / 2 - 0.2 mm], [hex_x + 2.2 mm, hex_af / 2 + 2 mm], [collar_x - 2.2 mm, hex_af / 2 + 2 mm], [collar_x, hex_af / 2 - 0.2 mm], [collar_x, 0]])
+  }
+  hex_bevels = cut(bevel_plan, axis: x, outside: true)
+
+  // The thread rod with its run-out groove, and the flange that seals on the tank.
+  sketch front_plan on xz {
+    half = polygon([[0, 0], [0, tank_d / 2 - 1 mm], [1 mm, tank_d / 2], [tank_len - 1.5 mm, tank_d / 2], [tank_len - 1.5 mm, tank_d / 2 - 1 mm], [tank_len, tank_d / 2 - 1 mm], [tank_len, flange_d / 2 - 0.3 mm], [tank_len + 0.3 mm, flange_d / 2], [hex_x + 1 mm, flange_d / 2], [hex_x + 1 mm, 0]])
+  }
+  tank_end = revolve(front_plan, axis: x)
+
+  // The round collar around the bore.
+  sketch collar_plan on xz {
+    half = polygon([[collar_x - 1 mm, 0], [collar_x - 1 mm, collar_d / 2], [end_x - 1.8 mm, collar_d / 2], [end_x, collar_d / 2 - 1 mm], [end_x, 0]])
+  }
+  collar = revolve(collar_plan, axis: x)
+
+  // The O-ring slides in this bore.
+  bore = hole(collar.right, at: [0, 0], d: bore_d, depth: bore_depth)
+  // The plunger screws in here. Tapped past the outlet, since the closed stem reaches there.
+  stem_thread = hole(bore.floor, at: [0, 0], thread: "G1/4", depth: cone_top - bore_depth, thread_depth: 13 mm)
+  // Wine comes in from the tank.
+  inlet = hole(tank_end.left, at: [0, 0], d: inlet_d)
+  // The conical seat, narrowing to the inlet. The edge of the white tip seals on it.
+  sketch cone_plan on xz {
+    half = polygon([[end_x - cone_end, 0], [end_x - cone_end, inlet_d / 2], [end_x - cone_top, 5.88 mm], [end_x - cone_top + 0.3 mm, 5.88 mm], [end_x - cone_top + 0.3 mm, 0]])
+  }
+  conical_seat = cut(cone_plan, axis: x)
+  // Wine leaves here, with a socket for the tube.
+  outlet = hole(hex.bottom, at: [outlet_x, 0], d: outlet_d, depth: hex_af / 2, counterbore_d: tube_d + 0.1 mm, counterbore_depth: 2 mm)
+  // A shallow taper guides the ring in without cutting it.
+  bore_mouth = chamfer(edges(collar.right, bore.wall), [(lead_d - bore_d) / 2, lead_len], along: collar.right)
+  // G3/8 has 19 threads per inch.
+  tank_thread = thread(tank_end.side(half.edge[2]), pitch: 1.337 mm, depth: 0.856 mm, angle: 55 deg)
+
+  frame seat = place(origin: [seat_x, 0, 0], z: [1, 0, 0])
+  frame socket = place(origin: [outlet_x, 0, -hex_af / 2 + 2 mm], z: [0, 0, -1], x: [1, 0, 0])
+}
