@@ -44,6 +44,16 @@ Links from December 2026.
 
 **Don't accept a 10 × 2 mm ring.** It looks right but is too thin to touch the bore, so the valve leaks.
 
+## If the valve itself is damaged
+
+A leak alone doesn't need a new valve. If the body or its thread is damaged, this one looks like a functional equivalent:
+
+| Supplier | Product | Price in December 2026 |
+|---|---|---|
+| [inerez.cz](https://www.inerez.cz/zbozi-kohoutek-vzorkovaci-uhlovy-1-4301-3-8-detail-467524) (CZ) | Angled sampling valve, stainless 1.4301, 3/8", catalogue number 5320-0-008-86 | 569.53 CZK with VAT, availability on request |
+
+**Its seals may be different.** The body is round instead of hexagonal, and the seller doesn't state the seal sizes, seal materials or thread type. Don't assume that the spare parts on this page fit it.
+
 ## Files
 
 - [Service guide](docs/service-guide.md): replacing the O-ring and the tip, testing and daily use
