@@ -54,6 +54,18 @@ A leak alone doesn't need a new valve. If the body or its thread is damaged, thi
 
 **Its seals may be different.** The body is round instead of hexagonal, and the seller doesn't state the seal sizes, seal materials or thread type. Don't assume that the spare parts on this page fit it.
 
+### Other thread sizes, with spare seals available
+
+For tanks with 1/2" or 1/4" ports, IndCom (CZ) sells a different sampling valve together with its seals. There's no 3/8" version.
+
+| Product | Code |
+|---|---|
+| [Sampling valve, G1/2" male](https://www.indcom.cz/nerezovy-vzorkovaci-ventil-zavitovy-1-2), 1.4301, up to 6 bar | SVT_1/2" |
+| [Sampling valve, 1/4" male](https://www.indcom.cz/nerezovy-vzorkovaci-ventil-zavitovy-1-4) | see the shop |
+| [Seal kit](https://www.indcom.cz/nerezovy-vzorkovaci-ventil-nahradni-tesneni): 1 PTFE stem seal and 2 silicone O-rings | SVC_GIN |
+
+**The IndCom seal kit isn't for the 3/8" valve described on this page.** That valve has one O-ring and a different plunger.
+
 ## Files
 
 - [Service guide](docs/service-guide.md): replacing the O-ring and the tip, testing and daily use
