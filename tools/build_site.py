@@ -85,7 +85,7 @@ def build():
         shutil.copytree(folder / 'images', out / 'images')
         up = '../../'
         body = render(folder / 'README.md', slug, up)
-        body = re.sub(r'<p><a href="[^"]*index\.html">All models</a></p>\n?', '', body, count=1)
+        body = re.sub(r'<p><a href="[^"]*index\.html">All models</a>.*?</p>\n?', '', body, count=1)
         glb = folder / 'cad/model.glb'
         if glb.exists() and 'viewer' in info:
             shutil.copy(glb, out / 'model.glb')

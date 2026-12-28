@@ -1,5 +1,7 @@
 # Model name
 
+[All models](../../README.md) · [Website with 3D view](https://nlk-jan.github.io/3d-models/models/model-name/index.html)
+
 One sentence: what it is and what it's used for.
 
 **Status:** Draft

@@ -1,14 +1,14 @@
 # 3D models
 
-3D models and service documentation for real parts and devices, so they can be repaired instead of replaced.
+### [Open the website with 3D views](https://nlk-jan.github.io/3d-models/)
 
-**Website with 3D views:** https://nlk-jan.github.io/3d-models/
+3D models and service documentation for real parts and devices, so they can be repaired instead of replaced.
 
 ## Models
 
 | | Model | What it helps with | Status |
 |---|---|---|---|
-| <img src="models/wine-tank-sampling-valve/images/cutaway.png" width="180" alt="Cutaway of the sampling valve"> | [Wine tank sampling valve](models/wine-tank-sampling-valve/) | Replacing the O-ring and PTFE tip in a G3/8 stainless valve | Draft: ring size calculated, water test pending |
+| <img src="models/wine-tank-sampling-valve/images/cutaway.png" width="180" alt="Cutaway of the sampling valve"> | [Wine tank sampling valve](models/wine-tank-sampling-valve/)<br>[3D view](https://nlk-jan.github.io/3d-models/models/wine-tank-sampling-valve/index.html) | Replacing the O-ring and PTFE tip in a G3/8 stainless valve | Draft: ring size calculated, water test pending |
 
 ## How the repository is organised
 

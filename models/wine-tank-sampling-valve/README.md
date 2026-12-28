@@ -1,6 +1,6 @@
 # Wine tank sampling valve: spare parts and service
 
-[All models](../../README.md)
+[All models](../../README.md) · [Website with 3D view](https://nlk-jan.github.io/3d-models/models/wine-tank-sampling-valve/index.html)
 
 Stainless screw-down sampling valve with a G3/8 tank thread, a knurled knob and a downward outlet tube.
 
