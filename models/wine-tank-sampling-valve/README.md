@@ -37,9 +37,9 @@ Links from December 2026.
 
 | Supplier | Product | Food approval |
 |---|---|---|
+| **[Bohemia Seal](https://www.prumyslovedily.cz/en/o-ring-10-x-2-5-epdm-70-peroxide-fda--din-3770/)** (CZ), recommended | 10 × 2.5 EPDM 70, peroxide-cured, FDA, code SKL_ON039709 | FDA grade. Ask for the EC 1935/2004 declaration |
 | [Elotoman](https://www.elotoman.cz/zbozi-o-krouzek-10x2-5-epdm70-detail-52071) (CZ) | Dichtomatik 10 × 2.5 EPDM 70, code 53083 | Not stated, so ask first |
 | [ProPrůmysl](https://www.proprumysl.cz/o-krouzek-epdm-70-sha-10x2-5-dichtomatik/) (CZ) | Dichtomatik 10 × 2.5 EPDM 70, item 274846 | Not stated, so ask first |
-| [Prumex](https://www.prumex.cz/tesneni-o-krouzky-epdm-tvrdost-70-sha/) (CZ) | EPDM 70 range, look for 10 × 2.5 | Page not checked |
 | [Freudenberg](https://products.fst.com/na/en/categories/o-ring-or/products/49382196) | 10 × 2.5, 70 EPDM 331, part 49382196 | Listed as a drinking-water grade |
 
 **Don't accept a 10 × 2 mm ring.** It looks right but is too thin to touch the bore, so the valve leaks.
